@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Pizza Napolitana</title>
+    <style>
+        body {
+            background-color: #222;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h1 { font-size: 1.8em; }
+        label { display: block; margin-top: 10px; }
+        input { margin: 5px 0; padding: 5px; width: 100px; }
+        img { max-height: 80px; display: block; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <img src="logotarsicios.png" alt="Logo">
+    <h1>Calculadora de Pizza Napolitana</h1>
+    <p>Pensada para fermentación lenta (2–3 días) y harinas de alta proteína.</p>
+    
+    <label>Harina (g): <input type="number" id="harina" value="200"></label>
+    <label>Agua (% hidratación): <input type="number" id="hidratacion" value="65"></label>
+    <label>Sal (%): <input type="number" id="sal" value="2.5"></label>
+    
+    <button onclick="calcular()">Calcular</button>
+    
+    <h2>Resultados</h2>
+    <p id="resultado"></p>
+    
+    <script>
+        function calcular() {
+            const harina = parseFloat(document.getElementById('harina').value);
+            const hidratacion = parseFloat(document.getElementById('hidratacion').value);
+            const sal_pct = parseFloat(document.getElementById('sal').value);
+            
+            const agua = harina * (hidratacion / 100);
+            const sal = harina * (sal_pct / 100);
+            
+            document.getElementById('resultado').innerHTML = 
+                `Agua: ${agua.toFixed(1)} g<br>Sal: ${sal.toFixed(1)} g`;
+        }
+    </script>
+</body>
+</html>
